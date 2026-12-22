@@ -8,6 +8,7 @@ and an audible alert.
 import io
 import time
 import wave
+from pathlib import Path
 
 import joblib
 import matplotlib.pyplot as plt
@@ -19,6 +20,9 @@ import xgboost as xgb
 st.set_page_config(page_title="Aegis | Network Intrusion Detection", page_icon="🛡️", layout="wide")
 
 CAT = ["proto", "service", "state"]
+ROOT = Path(__file__).resolve().parent.parent          # repository root
+MODEL_PATH = ROOT / "models" / "aegis_final.pkl"
+DEMO_PATH = ROOT / "data" / "demo_traffic.csv"
 BG, PANEL, TEXT, MUTED = "#0B1220", "#111A2E", "#E6EDF7", "#94A3B8"
 RED, TEAL, BLUE = "#F87171", "#14B8A6", "#60A5FA"
 
@@ -47,12 +51,12 @@ st.markdown(f"""
 # ---------------------------------------------------------------- loading
 @st.cache_resource
 def load_bundle():
-    return joblib.load("aegis_final.pkl")
+    return joblib.load(MODEL_PATH)
 
 
 @st.cache_data
 def load_demo():
-    return pd.read_csv("demo_traffic.csv")
+    return pd.read_csv(DEMO_PATH)
 
 
 bundle = load_bundle()

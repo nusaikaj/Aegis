@@ -1,0 +1,25 @@
+# Large raw and processed data (see data/README.md to download)
+data/UNSW_NB15_*.csv
+data/UNSW-NB15_*.csv
+data/NUSW-NB15_*.csv
+data/train_clean.csv
+data/test_clean.csv
+data/splits.pkl
+
+# Large trained models (only the deployed bundle is committed)
+models/*.pkl
+models/*.keras
+!models/aegis_final.pkl
+
+# Python and notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# Secrets and system files
+.env
+*.key
+.DS_Store
+Thumbs.db

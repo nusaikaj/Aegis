@@ -1,7 +1,12 @@
-streamlit
-scikit-learn==1.6.1
-xgboost==3.4.1
+# Full project environment (notebooks + app). Python 3.12.
+# The Streamlit app installs the lighter list in app/requirements.txt.
 pandas==2.2.3
 numpy==2.4.6
+scikit-learn==1.6.1
+xgboost==3.4.1
+tensorflow
+shap
 matplotlib
+seaborn
 joblib
+streamlit

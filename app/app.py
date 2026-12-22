@@ -378,11 +378,26 @@ with tab_models:
     st.caption("UNSW-NB15 clean test set (test rows that also appear in training removed). "
                "Default threshold 0.5 unless stated.")
     st.dataframe(pd.DataFrame({
-        "family": ["A: linear", "A: linear", "B: tree ensemble", "B: tree ensemble", "C: neural network"],
-        "model": ["Logistic Regression", "Linear SVM", "Random Forest", "XGBoost", "MLP (Keras)"],
-        "F1": [0.850, 0.848, 0.882, 0.883, 0.871],
-        "ROC-AUC": [0.960, 0.961, 0.978, 0.980, 0.981],
-        "recall @ 5% false alarms": [0.809, 0.809, 0.880, 0.894, 0.893],
+        "family": ["A: linear / probabilistic", "A: linear / probabilistic", "B: tree ensemble",
+                   "B: tree ensemble", "C: neural network"],
+        "model": ["Logistic Regression (L1, C=10)", "Gaussian Naive Bayes", "Random Forest (depth 25)",
+                  "XGBoost (depth 6)", "MLP (128-64, dropout 0.3)"],
+        "built by": ["M.J. Fesal", "M.J. Fesal", "A.J. Nusaik Ahamath", "A.J. Nusaik Ahamath",
+                     "A.K.M. Mohammed Ashrif"],
+        "F1": [0.853, 0.812, 0.882, 0.883, 0.871],
+        "ROC-AUC": [0.964, 0.853, 0.978, 0.980, 0.980],
+        "false alarms": ["35.0%", "47.7%", "26.7%", "25.7%", "29.9%"],
+        "train / val F1": ["0.908 / 0.907", "0.889 / 0.888", "0.998 / 0.931", "0.966 / 0.934",
+                           "0.925 / 0.921"],
+    }), hide_index=True, width="stretch")
+    st.caption("Attack typing (10 classes), macro F1 on the clean test set: Logistic Regression 0.388, "
+               "XGBoost 0.548, MLP 0.419. Random Forest overfits (train F1 0.998); Naive Bayes assumes "
+               "independent features, which traffic features are not, so it raises the most false alarms.")
+
+    st.subheader("Calibrated threshold (5% false-alarm budget)")
+    st.dataframe(pd.DataFrame({
+        "model": ["Logistic Regression", "Random Forest", "XGBoost", "MLP"],
+        "recall @ 5% false alarms": [0.809, 0.880, 0.894, 0.893],
     }), hide_index=True, width="stretch")
 
     st.subheader("Does the model rely on a lab artefact? (TTL ablation)")

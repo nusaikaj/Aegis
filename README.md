@@ -44,13 +44,16 @@ The full dataset is **not** committed. See [`data/README.md`](data/README.md) fo
 
 ## Results summary (clean test set)
 
-| Model | Family | Built by | F1 | ROC-AUC | Recall at 5% false alarms |
-|---|---|---|---|---|---|
-| Logistic Regression | A | M.J. Fesal | 0.850 | 0.960 | 0.809 |
-| Gaussian Naïve Bayes | A | M.J. Fesal | *see notebook* | *see notebook* | *see notebook* |
-| Random Forest | B | A.J. Nusaik Ahamath | 0.882 | 0.978 | 0.880 |
-| **XGBoost** | B | A.J. Nusaik Ahamath | **0.883** | 0.980 | **0.894** |
-| MLP (Keras) | C | A.K.M. Mohammed Ashrif | 0.871 | **0.981** | 0.893 |
+| Model | Family | Built by | Best hyperparameters | F1 | ROC-AUC | False alarms | Train / val F1 |
+|---|---|---|---|---|---|---|---|
+| Logistic Regression | A | M.J. Fesal | L1, C = 10 | 0.853 | 0.964 | 35.0% | 0.908 / 0.907 |
+| Gaussian Naïve Bayes | A | M.J. Fesal | var_smoothing = 0.1 | 0.812 | 0.853 | 47.7% | 0.889 / 0.888 |
+| Random Forest | B | A.J. Nusaik Ahamath | 200 trees, depth 25 | 0.882 | 0.978 | 26.7% | 0.998 / 0.931 |
+| **XGBoost** | B | A.J. Nusaik Ahamath | 400 trees, depth 6 | **0.883** | **0.980** | **25.7%** | 0.966 / 0.934 |
+| MLP (Keras) | C | A.K.M. Mohammed Ashrif | 128-64, dropout 0.3, lr 0.001 | 0.871 | 0.980 | 29.9% | 0.925 / 0.921 |
+
+Threshold 0.5. **Attack typing (10 classes), macro F1:** Logistic Regression 0.388, XGBoost **0.548**, MLP 0.419.
+Linear models slightly underfit, Random Forest overfits, XGBoost has the best balance.
 
 **Selected model:** XGBoost trained without TTL features (calibrated threshold 0.9008): recall 0.883, false-alarm rate 4.7%, ROC-AUC 0.978 on unseen data.
 
